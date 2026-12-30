@@ -5,16 +5,17 @@ version: '3.8'
 services:
   # Backend Node.js API Service
   backend:
+    command: sh -c "npx prisma db push && node index.js"
     build:
       context: ./backend
       dockerfile: Dockerfile
     ports:
       - "5000:5000"
     environment:
-      - DATABASE_URL=file:./dev.db
-      - JWT_SECRET=supersecretjwtkey
+      - DATABASE_URL=file:/data/dev.db
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET before starting Compose}
     volumes:
-      - ./backend/dev.db:/app/dev.db
+      - database:/data
       - ./backend/uploads:/app/uploads
     depends_on:
       - ai-service
@@ -41,4 +42,4 @@ services:
       - backend
 
 volumes:
-  uploads:
+  database:

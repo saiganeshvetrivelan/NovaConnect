@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+*.log
+backend/uploads/
+backend/error*.txt
+frontend/*lint*.txt
+frontend/eslint_report.json
+frontend/ts_errors.txt
+.DS_Store

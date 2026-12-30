@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaConnect · Campus workspace demo</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(92%,1040px);background:#f7f8f4;color:#123b37;font:16px system-ui}header,nav,article{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:28px 0;border-bottom:1px solid #ccd9d4;font-size:21px}a{color:inherit;font-size:15px}small{letter-spacing:2px;font-weight:bold;color:#367469}main{margin:7vh 0}h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.06em;line-height:1.06;margin:20px 0}p{line-height:1.6;color:#496560}nav{justify-content:start;margin:40px 0 18px;flex-wrap:wrap}button{font:inherit;border:1px solid #ccd9d4;border-radius:30px;background:white;padding:10px 20px;cursor:pointer;color:inherit}button[aria-pressed=true],button:hover{background:#123b37;color:white}section{background:white;border:1px solid #dae3df;border-radius:22px;padding:3% 5%}article{padding:22px 0;border-top:1px solid #dae3df}span{background:#dcf5de;padding:7px 12px;border-radius:10px;font-size:14px;text-align:center}h2{letter-spacing:-1px}
+</style>
+<header><b>✳ NovaConnect</b><a href="https://github.com/saiganeshvetrivelan/NovaConnect#readme">Setup guide ↗</a></header>
+<main><small>INTERACTIVE PREVIEW</small><h1>One campus.<br>Three perspectives.</h1>
+<p>Switch roles to see how a database systems class looks to each member of the campus.</p>
+<nav aria-label="Choose role"></nav><section aria-live="polite"></section>
+<p>Sample data only. Run NovaConnect locally for sign-in, live messaging and AI tools.</p></main>
+<script>
+const views = {
+ Student: ['My coursework',['Schema design lab','Due Friday'],['SQL practice','18 / 20'],['Attendance','92%']],
+ Faculty: ['Teaching overview',['Schema design lab','24 submissions'],['SQL practice','Graded'],['Course forum','3 questions']],
+ Admin: ['Course directory',['Database Systems','CS 204'],['Faculty','2 instructors'],['Students','36 enrolled']]
+};
+const nav = document.querySelector('nav');
+for (const [role,[title,...rows]] of Object.entries(views)) {
+ const button = document.createElement('button');
+ button.textContent = role;
+ button.onclick = () => {
+   for (const item of nav.children) item.setAttribute('aria-pressed', String(item === button));
+   document.querySelector('section').innerHTML = `<h2>${title}</h2>` + rows.map(([label,value]) => `<article>${label}<span>${value}</span></article>`).join('');
+ };
+ nav.append(button);
+}
+nav.firstChild.click();
+</script>
+</html>

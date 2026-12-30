@@ -4,8 +4,7 @@ WORKDIR /app
 
 # Install dependencies
 COPY requirements.txt ./
-# Assuming requirements.txt was already there, but let's make sure things exist or install directly
-RUN pip install --no-cache-dir fastapi uvicorn spacy transformers scikit-learn pydantic torch
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Download English language model for SpaCy
 RUN python -m spacy download en_core_web_sm
