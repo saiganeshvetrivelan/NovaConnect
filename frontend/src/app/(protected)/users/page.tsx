@@ -15,7 +15,7 @@ export default function UsersPage() {
     const [message, setMessage] = useState('');
     const [loading, setLoading] = useState(true);
 
-    const API = 'http://localhost:5000';
+    const API = '';
     const headers = { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
 
     const fetchUsers = async () => {

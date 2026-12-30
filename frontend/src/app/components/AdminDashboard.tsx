@@ -21,7 +21,7 @@ export default function AdminDashboard({ user }: { user: any }) {
     const fetchAnalytics = async () => {
         const token = localStorage.getItem('token');
         try {
-            const courseRes = await fetch('http://localhost:5000/api/courses', {
+            const courseRes = await fetch('/api/courses', {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (courseRes.ok) {
@@ -39,7 +39,7 @@ export default function AdminDashboard({ user }: { user: any }) {
     const fetchUsers = async () => {
         const token = localStorage.getItem('token');
         try {
-            const res = await fetch('http://localhost:5000/api/admin/users', {
+            const res = await fetch('/api/admin/users', {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) setUsers(await res.json());
@@ -52,7 +52,7 @@ export default function AdminDashboard({ user }: { user: any }) {
         e.preventDefault();
         const token = localStorage.getItem('token');
         try {
-            const res = await fetch('http://localhost:5000/api/admin/users/create', {
+            const res = await fetch('/api/admin/users/create', {
                 method: 'POST',
                 headers: { 
                     'Content-Type': 'application/json',
@@ -78,7 +78,7 @@ export default function AdminDashboard({ user }: { user: any }) {
         
         const token = localStorage.getItem('token');
         try {
-            const res = await fetch(`http://localhost:5000/api/admin/users/${id}`, {
+            const res = await fetch(`/api/admin/users/${id}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
@@ -110,7 +110,7 @@ export default function AdminDashboard({ user }: { user: any }) {
         e.preventDefault();
         const token = localStorage.getItem('token');
         try {
-            const res = await fetch(`http://localhost:5000/api/admin/users/${editFormData.id}`, {
+            const res = await fetch(`/api/admin/users/${editFormData.id}`, {
                 method: 'PUT',
                 headers: { 
                     'Content-Type': 'application/json',

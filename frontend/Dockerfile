@@ -10,6 +10,8 @@ RUN npm install
 COPY . .
 
 # Build Next.js application
+ARG API_ORIGIN
+ARG AI_ORIGIN
 RUN npm run build
 
 EXPOSE 3000

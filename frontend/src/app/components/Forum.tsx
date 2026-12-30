@@ -8,7 +8,7 @@ import {
 import { useApp } from '../context/AppContext';
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
-const API = 'http://localhost:5000';
+const API = '';
 
 const ROLE_BADGE: Record<string, string> = {
     Faculty: 'bg-blue-100 text-blue-800 border border-blue-200',
@@ -115,7 +115,7 @@ export default function Forum({ user }: { user: any }) {
     useEffect(() => {
         if (!token) return;
 
-        const socket = io(API, {
+        const socket = io(window.location.origin, {
             auth: { token },
             transports: ['websocket', 'polling']
         });
@@ -176,7 +176,7 @@ export default function Forum({ user }: { user: any }) {
         const timer = setTimeout(async () => {
             setIsTypingAI(true);
             try {
-                const res = await fetch('http://localhost:8000/ai/categorize-query', {
+                const res = await fetch('/ai/categorize-query', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ post_content: text })

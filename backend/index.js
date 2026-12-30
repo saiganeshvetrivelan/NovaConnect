@@ -154,6 +154,6 @@ app.use('/api/admin', verifyAuth, requireAdmin, adminRoutes);
 
 // ─── Start ─────────────────────────────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
-httpServer.listen(PORT, () => {
+httpServer.listen(PORT, process.env.BIND_HOST || '0.0.0.0', () => {
     console.log(`✅ NovaConnect Backend + Socket.io running on port ${PORT}`);
 });

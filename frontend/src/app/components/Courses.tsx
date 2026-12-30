@@ -23,7 +23,7 @@ export default function Courses({ user }: { user?: any }) {
         const fetchCourses = async () => {
             if (!token) return;
             try {
-                const res = await fetch('http://localhost:5000/api/courses', {
+                const res = await fetch('/api/courses', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 if (res.ok) {

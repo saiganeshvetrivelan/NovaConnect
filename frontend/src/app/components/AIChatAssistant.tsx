@@ -47,7 +47,7 @@ export default function AIChatAssistant() {
         setIsLoading(true);
 
         try {
-            const res = await fetch('http://localhost:8000/ai/chat', {
+            const res = await fetch('/ai/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: msg, user_role: user?.role || 'Student', conversation_history: [] })
