@@ -14,3 +14,21 @@ frontend/*lint*.txt
 frontend/eslint_report.json
 frontend/ts_errors.txt
 .DS_Store
+
+# Generated sources and builds
+/backend/generated/prisma/
+/frontend/.next/
+/frontend/out/
+/frontend/build/
+/frontend/next-env.d.ts
+*.tsbuildinfo
+coverage/
+.vercel/
+*.pem
+*.log.*
+.pnp*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
