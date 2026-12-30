@@ -33,7 +33,7 @@ export default function AssignmentUI({ user }: { user: any }) {
     const fetchCourses = async () => {
         if (!token) return;
         try {
-            const res = await fetch('http://localhost:5000/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
+            const res = await fetch('/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
             if (res.ok) {
                 const data = await res.json();
                 setCourses(data);
@@ -45,7 +45,7 @@ export default function AssignmentUI({ user }: { user: any }) {
     const fetchAssignments = async () => {
         if (!token) return;
         try {
-            const res = await fetch('http://localhost:5000/api/assignments', { headers: { 'Authorization': `Bearer ${token}` } });
+            const res = await fetch('/api/assignments', { headers: { 'Authorization': `Bearer ${token}` } });
             if (res.ok) {
                 const data = await res.json();
                 setAssignments(data);
@@ -57,7 +57,7 @@ export default function AssignmentUI({ user }: { user: any }) {
     const fetchSubmissions = async () => {
         if (!token) return;
         try {
-            const res = await fetch('http://localhost:5000/api/assignments/submissions', { headers: { 'Authorization': `Bearer ${token}` } });
+            const res = await fetch('/api/assignments/submissions', { headers: { 'Authorization': `Bearer ${token}` } });
             if (res.ok) setSubmissions(await res.json());
         } catch (e) { console.error(e); }
     };
@@ -83,7 +83,7 @@ export default function AssignmentUI({ user }: { user: any }) {
         let isFlagged = false;
 
         try {
-            const aiRes = await fetch('http://localhost:8000/ai/plagiarism-check', {
+            const aiRes = await fetch('/ai/plagiarism-check', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -104,7 +104,7 @@ export default function AssignmentUI({ user }: { user: any }) {
         }
 
         try {
-            const res = await fetch('http://localhost:5000/api/assignments/submit', {
+            const res = await fetch('/api/assignments/submit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
                 body: JSON.stringify({
@@ -131,7 +131,7 @@ export default function AssignmentUI({ user }: { user: any }) {
         e.preventDefault();
         if (!token || !selectedCourse || !title || !deadline) return;
         try {
-            const res = await fetch('http://localhost:5000/api/assignments/create', {
+            const res = await fetch('/api/assignments/create', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
                 body: JSON.stringify({ course_id: selectedCourse, title, description, deadline })
@@ -149,7 +149,7 @@ export default function AssignmentUI({ user }: { user: any }) {
         e.preventDefault();
         if (!selectedSub || !grade) return;
         try {
-            const res = await fetch('http://localhost:5000/api/assignments/grade', {
+            const res = await fetch('/api/assignments/grade', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
                 body: JSON.stringify({ submission_id: selectedSub.id, grade, feedback })

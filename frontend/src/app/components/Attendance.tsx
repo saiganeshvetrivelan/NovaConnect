@@ -19,7 +19,7 @@ export default function Attendance({ user }: { user: any }) {
 
     const fetchCourses = async () => {
         if (!token) return;
-        const res = await fetch('http://localhost:5000/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
+        const res = await fetch('/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
         if (res.ok) {
             const data = await res.json();
             setCourses(data);
@@ -30,7 +30,7 @@ export default function Attendance({ user }: { user: any }) {
     const fetchStudents = async (courseId: number) => {
         if (!token) return;
         try {
-            const res = await fetch(`http://localhost:5000/api/attendance/students/${courseId}`, {
+            const res = await fetch(`/api/attendance/students/${courseId}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) {
@@ -45,7 +45,7 @@ export default function Attendance({ user }: { user: any }) {
 
     const fetchAttendance = async () => {
         if (!token) return;
-        let url = 'http://localhost:5000/api/attendance';
+        let url = '/api/attendance';
         if (user?.role === 'Faculty' && selectedCourse) {
             url += `?course_id=${selectedCourse}`;
         }
@@ -71,7 +71,7 @@ export default function Attendance({ user }: { user: any }) {
         if (!token || !selectedCourse || !selectedStudent || !date) return;
         setSubmitting(true);
         try {
-            const res = await fetch('http://localhost:5000/api/attendance/mark', {
+            const res = await fetch('/api/attendance/mark', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
                 body: JSON.stringify({ course_id: selectedCourse, student_id: selectedStudent, date, status })

@@ -19,7 +19,7 @@ export default function CourseDetailPage() {
     const [newMessage, setNewMessage] = useState('');
     const [loading, setLoading] = useState(true);
 
-    const API = 'http://localhost:5000';
+    const API = '';
 
     const headers = { Authorization: `Bearer ${token}` };
 

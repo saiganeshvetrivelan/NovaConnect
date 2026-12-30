@@ -14,10 +14,10 @@ export default function Dashboard({ user }: { user: any }) {
         const fetchStats = async () => {
             if(!token) return;
             try {
-                const coursesRes = await fetch('http://localhost:5000/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
+                const coursesRes = await fetch('/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
                 const courses = await coursesRes.json();
                 
-                const assignmentRes = await fetch('http://localhost:5000/api/assignments', { headers: { 'Authorization': `Bearer ${token}` }});
+                const assignmentRes = await fetch('/api/assignments', { headers: { 'Authorization': `Bearer ${token}` }});
                 const assignments = await assignmentRes.json();
 
                 let pendingAssignments = 0;
@@ -25,10 +25,10 @@ export default function Dashboard({ user }: { user: any }) {
                 let attendance = 100;
                 let pendingGrading = 0;
 
-                const subsRes = await fetch('http://localhost:5000/api/assignments/submissions', { headers: { 'Authorization': `Bearer ${token}` }});
+                const subsRes = await fetch('/api/assignments/submissions', { headers: { 'Authorization': `Bearer ${token}` }});
                 const submissions = await subsRes.json();
 
-                const forumRes = await fetch('http://localhost:5000/api/forum-messages/recent', { headers: { 'Authorization': `Bearer ${token}` }});
+                const forumRes = await fetch('/api/forum-messages/recent', { headers: { 'Authorization': `Bearer ${token}` }});
                 if (forumRes.ok) setRecentMessages(await forumRes.json());
 
                 if (user?.role === 'Faculty') {
@@ -46,11 +46,11 @@ export default function Dashboard({ user }: { user: any }) {
                         setUpcomingDeadlines(pending.slice(0, 5));
                     }
                     
-                    const msgsRes = await fetch('http://localhost:5000/api/messages/inbox', { headers: { 'Authorization': `Bearer ${token}` }});
+                    const msgsRes = await fetch('/api/messages/inbox', { headers: { 'Authorization': `Bearer ${token}` }});
                     const messages = await msgsRes.json();
                     unreadMessages = Array.isArray(messages) ? messages.length : 0;
 
-                    const attRes = await fetch('http://localhost:5000/api/attendance', { headers: { 'Authorization': `Bearer ${token}` }});
+                    const attRes = await fetch('/api/attendance', { headers: { 'Authorization': `Bearer ${token}` }});
                     const attendanceRecords = await attRes.json();
                     if (Array.isArray(attendanceRecords) && attendanceRecords.length > 0) {
                         const present = attendanceRecords.filter((a: any) => a.status === 'Present').length;

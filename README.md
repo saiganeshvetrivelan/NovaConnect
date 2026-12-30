@@ -64,7 +64,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The browser expects the API and AI service on the same machine at ports `5000` and `8000`.
+Open [localhost:3000](http://localhost:3000). Next.js proxies the API and AI requests to ports `5000` and `8000`. Set `API_ORIGIN` and `AI_ORIGIN` before building to use other hosts.
 
 ## GitHub Pages
 
@@ -72,7 +72,7 @@ Open `docs/index.html` directly to try the role switcher without installing depe
 
 Expected address: https://saiganeshvetrivelan.github.io/NovaConnect/
 
-Pages hosts only the static preview. The full application needs a Next.js host, persistent storage for SQLite and uploads, and running Node.js and Python services. Replace browser localhost URLs and configure allowed origins before deploying remotely.
+Pages hosts only the static preview. The full application needs a Next.js host, persistent storage for SQLite and uploads, and running Node.js and Python services. Configure the proxy targets and allowed origins before deploying remotely.
 
 ## Development
 

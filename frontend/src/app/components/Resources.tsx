@@ -16,7 +16,7 @@ export default function Resources({ user }: { user?: any }) {
         const fetchCourses = async () => {
             if (!token) return;
             try {
-                const res = await fetch('http://localhost:5000/api/courses', {
+                const res = await fetch('/api/courses', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 if (res.ok) {
@@ -37,7 +37,7 @@ export default function Resources({ user }: { user?: any }) {
              if (!selectedCourse) return;
              if (!token) return;
              try {
-                 const res = await fetch(`http://localhost:5000/api/resources/${selectedCourse}`, {
+                 const res = await fetch(`/api/resources/${selectedCourse}`, {
                      headers: { 'Authorization': `Bearer ${token}` }
                  });
                  if (res.ok) setResources(await res.json());
@@ -58,7 +58,7 @@ export default function Resources({ user }: { user?: any }) {
         formData.append('course_id', selectedCourse.toString());
 
         try {
-            const res = await fetch('http://localhost:5000/api/resources/upload', {
+            const res = await fetch('/api/resources/upload', {
                 method: 'POST',
                 headers: { 'Authorization': `Bearer ${token}` },
                 body: formData
@@ -66,7 +66,7 @@ export default function Resources({ user }: { user?: any }) {
             if (res.ok) {
                 setTitle('');
                 setFile(null);
-                const updatedRes = await fetch(`http://localhost:5000/api/resources/${selectedCourse}`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const updatedRes = await fetch(`/api/resources/${selectedCourse}`, { headers: { 'Authorization': `Bearer ${token}` } });
                 setResources(await updatedRes.json());
             }
         } catch (err) {
@@ -134,7 +134,7 @@ export default function Resources({ user }: { user?: any }) {
                                     </div>
                                 </div>
                                 <a 
-                                    href={`http://localhost:5000${r.file_url}`} 
+                                    href={`${r.file_url}`}
                                     target="_blank" 
                                     className="flex items-center justify-center gap-2 w-full py-2 bg-gray-50 hover:bg-indigo-50 text-indigo-700 rounded-lg text-xs font-bold transition-colors border border-gray-100 hover:border-indigo-100"
                                 >

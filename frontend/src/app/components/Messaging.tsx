@@ -19,7 +19,7 @@ export default function Messaging({ user }: { user: any }) {
         setLoading(true);
         try {
             const endpoint = tab === 'inbox' ? 'inbox' : 'sent';
-            const res = await fetch(`http://localhost:5000/api/messages/${endpoint}`, {
+            const res = await fetch(`/api/messages/${endpoint}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) setMessages(await res.json());
@@ -33,7 +33,7 @@ export default function Messaging({ user }: { user: any }) {
     const fetchUsers = async () => {
         if (!token) return;
         try {
-            const res = await fetch('http://localhost:5000/api/messages/users', {
+            const res = await fetch('/api/messages/users', {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) setUsers(await res.json());
@@ -54,7 +54,7 @@ export default function Messaging({ user }: { user: any }) {
         if (!token || !selectedUser || !newMessage.trim()) return;
 
         try {
-            const res = await fetch('http://localhost:5000/api/messages/send', {
+            const res = await fetch('/api/messages/send', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

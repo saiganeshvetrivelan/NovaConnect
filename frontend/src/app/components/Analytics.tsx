@@ -13,13 +13,13 @@ export default function Analytics({ user }: { user: any }) {
         const fetchStats = async () => {
             if(!token) return;
             try {
-                const usersRes = await fetch('http://localhost:5000/api/admin/users', { headers: { 'Authorization': `Bearer ${token}` } });
+                const usersRes = await fetch('/api/admin/users', { headers: { 'Authorization': `Bearer ${token}` } });
                 const users = await usersRes.json();
                 
-                const coursesRes = await fetch('http://localhost:5000/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
+                const coursesRes = await fetch('/api/courses', { headers: { 'Authorization': `Bearer ${token}` } });
                 const courses = await coursesRes.json();
 
-                const subsRes = await fetch('http://localhost:5000/api/assignments/submissions', { headers: { 'Authorization': `Bearer ${token}` } });
+                const subsRes = await fetch('/api/assignments/submissions', { headers: { 'Authorization': `Bearer ${token}` } });
                 const subs = await subsRes.json();
                 
                 let submissionsCount = 0;
